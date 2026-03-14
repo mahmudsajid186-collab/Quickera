@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smooth Corner - Image Rounding Tool" />
+    <meta name="keywords" content="Image Rounder, Smooth Corners, Photo Editor" />
+    <title>Smooth Corner - Image Rounding Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+        }
+        header, footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+        }
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 80vh;
+        }
+        #upload {
+            margin: 20px;
+            padding: 10px;
+            border: 2px dashed white;
+            background: rgba(255, 255, 255, 0.2);
+        }
+        #roundedImage {
+            margin-top: 20px;
+            border-radius: 25px;
+            max-width: 90%;
+            height: auto;
+            animation: fadeIn 1s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Smooth Corner Image Rounding Tool</h1>
+    </header>
+    <main>
+        <input type="file" id="upload" accept="image/*" onchange="loadImage(event)">
+        <img id="roundedImage" src="" alt="Rounded Image" style="display:none;">
+    </main>
+    <footer>
+        <p>Ad Placeholder</p>
+    </footer>
+    <script>
+        function loadImage(event) {
+            const output = document.getElementById('roundedImage');
+            output.src = URL.createObjectURL(event.target.files[0]);
+            output.style.display = 'block';
+
+            // Add your image processing logic here to round the corners
+        }
+    </script>
+</body>
+</html>
